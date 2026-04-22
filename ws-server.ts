@@ -77,7 +77,13 @@ wss.on('connection', (ws) => {
         const text = (sentence.text as string) || '';
         const isFinal = sentence.sentence_end === true;
         if (text) {
-          ws.send(JSON.stringify({ type: 'result', text, isFinal }));
+          ws.send(JSON.stringify({
+            type: 'result',
+            text,
+            isFinal,
+            beginTime: sentence.begin_time as number | null,
+            endTime: sentence.end_time as number | null,
+          }));
         }
       }
 
