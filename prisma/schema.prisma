@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Member {
+  id        String   @id @default(cuid())
+  name      String
+  avatar    String?
+  role      String   @default("member")
+  createdAt DateTime @default(now())
+
+  messages         Message[]
+  meetings         Meeting[]
+  aiConversations  AIConversation[]
+}
+
+model Discussion {
+  id        String   @id @default(cuid())
+  title     String
+  tags      String   @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages Message[]
+}
+
+model Message {
+  id              String     @id @default(cuid())
+  discussionId    String
+  discussion      Discussion @relation(fields: [discussionId], references: [id], onDelete: Cascade)
+  memberId        String?
+  member          Member?    @relation(fields: [memberId], references: [id])
+  content         String
+  isFromAI        Boolean    @default(false)
+  isSuggestion    Boolean    @default(false)
+  parentMessageId String?
+  createdAt       DateTime   @default(now())
+
+  @@index([discussionId])
+  @@index([createdAt])
+}
+
+model Meeting {
+  id           String    @id @default(cuid())
+  title        String
+  date         DateTime
+  audioFile    String?
+  transcript   String    @default("")
+  summary      String    @default("")
+  memberId     String?
+  member       Member?   @relation(fields: [memberId], references: [id])
+  discussionId String?
+  createdAt    DateTime  @default(now())
+
+  @@index([date])
+}
+
+model AIConversation {
+  id        String   @id @default(cuid())
+  memberId  String?
+  member    Member?  @relation(fields: [memberId], references: [id])
+  prompt    String
+  response  String
+  context   String   @default("")
+  model     String   @default("MiniMax-M2.7")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model KnowledgeEntry {
+  id        String   @id @default(cuid())
+  type      String
+  sourceId  String
+  title     String
+  content   String
+  tags      String   @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type])
+  @@index([createdAt])
+}
