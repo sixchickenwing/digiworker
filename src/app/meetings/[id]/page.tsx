@@ -120,7 +120,7 @@ export default function MeetingDetailPage() {
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-y focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           ) : (
-            <div className="text-sm text-gray-800 whitespace-pre-wrap bg-gray-50 rounded-lg p-3">
+            <div className="text-sm text-gray-800 whitespace-pre-wrap bg-gray-50 rounded-lg p-3 max-h-[40vh] overflow-y-auto">
               {meeting.transcript || '暂无记录'}
             </div>
           )}
@@ -136,7 +136,7 @@ export default function MeetingDetailPage() {
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-y focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           ) : (
-            <div className="text-sm text-gray-800 whitespace-pre-wrap bg-gray-50 rounded-lg p-3">
+            <div className="text-sm text-gray-800 whitespace-pre-wrap bg-gray-50 rounded-lg p-3 max-h-[40vh] overflow-y-auto">
               {meeting.summary || '暂无总结'}
             </div>
           )}

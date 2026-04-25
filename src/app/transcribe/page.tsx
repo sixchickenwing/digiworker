@@ -483,7 +483,7 @@ export default function TranscribePage() {
               <button onClick={handleClear} className="text-xs text-gray-400 hover:text-gray-600">清空</button>
             )}
           </div>
-          <div className="min-h-[200px] bg-gray-50 rounded-lg p-3 text-sm space-y-1.5">
+          <div className="min-h-[100px] max-h-[40vh] overflow-y-auto bg-gray-50 rounded-lg p-3 text-sm space-y-1.5">
             {timeline.length === 0 && !interimText && <span className="text-gray-400">等待语音输入...</span>}
             {timeline.map((entry) => (
               <div key={entry.id} className={`flex gap-2 ${entry.type === 'ai' ? 'pl-2' : ''}`}>
